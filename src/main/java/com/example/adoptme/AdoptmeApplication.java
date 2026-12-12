@@ -2,6 +2,7 @@ package com.example.adoptme;
 
 import com.example.adoptme.entity.Pet;
 import com.example.adoptme.repository.PetRepository;
+import jakarta.validation.Valid;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -44,12 +45,12 @@ class PetController {
     }
 
     @PostMapping
-    public Pet createPet(@RequestBody Pet pet) {
+    public Pet createPet(@Valid @RequestBody Pet pet) {
         return petRepository.save(pet);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Pet> updatePet(@PathVariable Long id, @RequestBody Pet petDetails) {
+    public ResponseEntity<Pet> updatePet(@PathVariable Long id, @Valid @RequestBody Pet petDetails) {
         Optional<Pet> optionalPet = petRepository.findById(id);
         if (optionalPet.isPresent()) {
             Pet pet = optionalPet.get();

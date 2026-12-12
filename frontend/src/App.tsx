@@ -67,7 +67,7 @@ const App: React.FC = () => {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
-      [name]: name === 'age' ? parseInt(value) : value
+      [name]: name === 'age' ? Math.max(0, parseInt(value) || 0) : value
     }));
   };
 
@@ -98,6 +98,13 @@ const App: React.FC = () => {
               <option value="Cat">Cat</option>
               <option value="Bird">Bird</option>
               <option value="Rabbit">Rabbit</option>
+              <option value="Horse">Horse</option>
+              <option value="Parrot">Parrot</option>
+              <option value="Fish">Fish</option>
+              <option value="Reptile">Reptile</option>
+              <option value="Hamster">Hamster</option>
+              <option value="Guinea Pig">Guinea Pig</option>
+              <option value="Other">Other</option>
             </select>
             <input
               type="text"
@@ -107,14 +114,19 @@ const App: React.FC = () => {
               onChange={handleChange}
               required
             />
-            <input
-              type="number"
-              name="age"
-              placeholder="Age"
-              value={formData.age}
-              onChange={handleChange}
-              required
-            />
+            <label className="age-field" htmlFor="age">
+              Age (years)
+              <input
+                id="age"
+                type="number"
+                name="age"
+                placeholder="Age"
+                min={0}
+                value={formData.age}
+                onChange={handleChange}
+                required
+              />
+            </label>
             <textarea
               name="description"
               placeholder="Description"

@@ -1,6 +1,7 @@
 package com.example.adoptme.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
 
 @Entity
 @Table(name = "pets")
@@ -18,6 +19,7 @@ public class Pet {
     @Column(nullable = false)
     private String breed;
     
+    @Min(0)
     @Column(nullable = false)
     private Integer age;
     
